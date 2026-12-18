@@ -7,6 +7,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "build:html": "vite build --mode single && node scripts/copy-html.mjs",
+    "deploy": "vite build && firebase deploy --only hosting,firestore --project live",
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-stock-sim \"vitest run --config vitest.rules.config.js\"",

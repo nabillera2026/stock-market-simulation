@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-stock-sim"
+    "default": "demo-stock-sim",
+    "live": "stock-sim-58307"
   }
 }
