@@ -24,7 +24,7 @@ function ScoreRow({ label, score, max, desc }) {
   );
 }
 
-export default function FinalScreen({ state, market, onRestart }) {
+export default function FinalScreen({ state, market, onRestart = null, rankText = null }) {
   const [revealed, setRevealed] = useState(false);
   const last = state.history[state.history.length - 1].end;
   const score = useMemo(() => computeScore(state.history, state.startMoney), [state]);
@@ -45,6 +45,7 @@ export default function FinalScreen({ state, market, onRestart }) {
         <div className="muted small">최종 자산 (시작 {won(state.startMoney)})</div>
         <div className="big-number">{won(last.total)}</div>
         <div className={rate.cls}>수익률 {rate.text}</div>
+        {rankText && <div className="rank-line">{rankText}</div>}
       </div>
 
       <div className="card">
@@ -108,8 +109,8 @@ export default function FinalScreen({ state, market, onRestart }) {
         <h3>{first.boughtStock ? '첫 투자를 끝까지 유지했다면?' : '처음부터 예금만 했다면?'}</h3>
         <p className="small muted">
           {first.boughtStock
-            ? '1라운드에 고른 대로 6라운드까지 아무것도 바꾸지 않았을 때와 비교합니다.'
-            : '1라운드에 주식을 사지 않았으니, 끝까지 예금만 했을 때와 비교합니다.'}
+            ? '처음 참여한 라운드에 고른 대로 끝까지 아무것도 바꾸지 않았을 때와 비교합니다.'
+            : '처음 참여한 라운드에 주식을 사지 않았으니, 끝까지 예금만 했을 때와 비교합니다.'}
         </p>
         <div className="compare-row">
           <div>
@@ -128,7 +129,7 @@ export default function FinalScreen({ state, market, onRestart }) {
             { label: '실제 내 결과', values: score.series, color: 'var(--navy)' },
             { label: first.boughtStock ? '첫 투자 유지' : '예금만', values: [state.startMoney, ...first.totals], color: '#e0a100', dashed: true },
           ]}
-          xLabels={['시작', '1', '2', '3', '4', '5', '6']}
+          xLabels={['시작', ...state.history.map((h) => String(h.roundIndex + 1))]}
         />
         <p className="small center">
           {diff > 0 && `중간에 바꾼 선택 덕분에 ${won(diff)} 더 벌었어요.`}
@@ -198,9 +199,11 @@ export default function FinalScreen({ state, market, onRestart }) {
 
       <p className="disclaimer">과거의 결과는 미래 수익을 보장하지 않습니다. 이 게임은 특정 종목을 추천하지 않습니다.</p>
 
-      <button className="btn ghost big" onClick={onRestart}>
-        처음부터 다시 하기
-      </button>
+      {onRestart && (
+        <button className="btn ghost big" onClick={onRestart}>
+          처음부터 다시 하기
+        </button>
+      )}
     </section>
   );
 }

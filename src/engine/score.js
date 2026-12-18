@@ -108,7 +108,7 @@ export function computeScore(history, startMoney) {
  */
 export function simulateFirstInvestment(history, market, stockIds, startMoney) {
   const firstOrder = history[0]?.order ?? emptyOrder();
-  let g = createGame(stockIds, startMoney);
+  let g = createGame(stockIds, startMoney, history[0]?.roundIndex ?? 0); // 지각생은 참여한 첫 라운드부터
   g = submitOrder(g, firstOrder, market);
   g = nextRound(closeRound(g, market), market);
   while (g.phase === 'trade') {

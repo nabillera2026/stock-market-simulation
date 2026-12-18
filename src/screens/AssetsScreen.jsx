@@ -29,7 +29,7 @@ export function WeightBars({ snap }) {
   );
 }
 
-export default function AssetsScreen({ state, market }) {
+export default function AssetsScreen({ state, market, rankText = null }) {
   const snap = currentSnapshot(state, market);
   const rate = signedPct(returnRate(snap.total, state.startMoney));
   const maxWeight = Math.max(...Object.values(snap.weights));
@@ -40,6 +40,7 @@ export default function AssetsScreen({ state, market }) {
         <div className="muted small">총자산</div>
         <div className="big-number">{won(snap.total)}</div>
         <div className={rate.cls}>수익률 {rate.text}</div>
+        {rankText && <div className="rank-line">{rankText}</div>}
       </div>
       <div className="card">
         <h3>자산 구성</h3>

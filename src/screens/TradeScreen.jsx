@@ -6,8 +6,12 @@ import LineChart from '../components/LineChart.jsx';
 
 const DEPOSIT_STEPS = [1_000_000, 5_000_000];
 
-export default function TradeScreen({ state, market, onSubmit, onHold }) {
-  const [order, setOrder] = useState(emptyOrder);
+/**
+ * initialOrder: 이미 낸 주문을 고칠 때 처음 값 (수업 모드)
+ * busy: 전송 중이면 버튼을 잠근다 (중복 클릭 방지)
+ */
+export default function TradeScreen({ state, market, onSubmit, onHold, initialOrder = null, busy = false }) {
+  const [order, setOrder] = useState(() => ({ ...emptyOrder(), ...(initialOrder ?? {}) }));
   const [openChart, setOpenChart] = useState(null);
   const round = market.rounds[state.roundIndex];
   const isLastRound = state.roundIndex === market.rounds.length - 1;
@@ -165,15 +169,15 @@ export default function TradeScreen({ state, market, onSubmit, onHold }) {
           </ul>
         )}
         <div className="btn-row">
-          <button className="btn ghost big" onClick={onHold}>
+          <button className="btn ghost big" onClick={onHold} disabled={busy}>
             그대로 두기
           </button>
           <button
             className="btn primary big"
-            disabled={!preview.ok || isEmptyOrder(order)}
+            disabled={busy || !preview.ok || isEmptyOrder(order)}
             onClick={() => onSubmit(order)}
           >
-            주문 제출
+            {busy ? '보내는 중…' : '주문 제출'}
           </button>
         </div>
       </div>

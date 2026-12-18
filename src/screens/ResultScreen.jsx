@@ -3,7 +3,8 @@ import { won, changeInfo, signedPct } from '../format.js';
 import { returnRate } from '../engine/game.js';
 import LineChart from '../components/LineChart.jsx';
 
-export default function ResultScreen({ state, market, onNext }) {
+/** onNext가 없으면(수업 모드) 버튼 대신 waitingText를 보여 준다. */
+export default function ResultScreen({ state, market, onNext = null, waitingText = '', rankText = null }) {
   const round = market.rounds[state.roundIndex];
   const h = state.history[state.history.length - 1];
   const change = changeInfo(h.before.total, h.end.total);
@@ -22,6 +23,7 @@ export default function ResultScreen({ state, market, onNext }) {
         <div>
           이번 라운드 <span className={change.cls}>{change.text}</span> · 누적 <span className={total.cls}>{total.text}</span>
         </div>
+        {rankText && <div className="rank-line">{rankText}</div>}
       </div>
 
       <div className="card">
@@ -80,9 +82,13 @@ export default function ResultScreen({ state, market, onNext }) {
         ))}
       </div>
 
-      <button className="btn primary big" onClick={onNext}>
-        {isLast ? '최종 결과 보기' : '다음 라운드'}
-      </button>
+      {onNext ? (
+        <button className="btn primary big" onClick={onNext}>
+          {isLast ? '최종 결과 보기' : '다음 라운드'}
+        </button>
+      ) : (
+        <p className="waiting-note">{waitingText}</p>
+      )}
     </section>
   );
 }

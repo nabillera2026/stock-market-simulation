@@ -16,11 +16,13 @@ export function interest(principal, bp, months) {
   return Math.floor((principal * bp * months) / 120000);
 }
 
-export function createGame(stockIds, startMoney) {
+/** startRound: 지각생은 0이 아닌 라운드부터 시작한다. */
+export function createGame(stockIds, startMoney, startRound = 0) {
   return {
     version: 1,
     startMoney,
-    roundIndex: 0,
+    startRound,
+    roundIndex: startRound,
     phase: 'trade',
     cash: startMoney, // 보통예금
     holdings: Object.fromEntries(stockIds.map((id) => [id, 0])),

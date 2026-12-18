@@ -304,6 +304,7 @@ h3 {
   background: #8a94b8;
 }
 .badge-mini {
+  margin-left: 4px;
   background: var(--yellow);
   font-size: 0.72rem;
   padding: 1px 6px;
@@ -395,6 +396,58 @@ h3 {
 .reveal-item {
   padding: 4px 0;
   border-bottom: 1px solid #eceef3;
+}
+
+/* 수업 모드 */
+.rank-line {
+  margin-top: 6px;
+  font-weight: bold;
+  color: var(--navy);
+}
+.waiting-note {
+  text-align: center;
+  background: #e9ecf7;
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--navy);
+  font-weight: bold;
+}
+.send-error {
+  margin: 8px 16px 0;
+}
+.join-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.join-form input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.emu-banner {
+  background: #e3f4e8;
+  color: #1d5c32;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 4px;
+}
+.teacher-app {
+  max-width: 760px;
+  padding-bottom: 40px;
+}
+.code-card {
+  text-align: center;
+}
+.class-code {
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 0.3rem;
+  color: var(--navy);
 }
 
 .history-table {
