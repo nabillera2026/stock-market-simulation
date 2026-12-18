@@ -1,6 +1,9 @@
 node_modules/
 dist/
 dist-html/
+dist-vercel/
+.vercel-out/
+.vercel/
 .env
 .env.*
 !.env.local.example
