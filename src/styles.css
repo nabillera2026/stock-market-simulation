@@ -1271,6 +1271,51 @@ h3 {
   animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
+/* 표지 화면 */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #05070f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+.intro-image {
+  width: 100%;
+  max-width: 1100px;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 12px;
+  animation: intro-zoom 2.5s ease-out both;
+}
+.intro-bottom {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.intro-start {
+  background: #f5c518 !important;
+  border-color: #f5c518 !important;
+  color: #1c1f2a !important;
+  font-size: 1.15rem !important;
+  animation: reaction-in 0.5s ease-out 0.8s both;
+}
+.intro-note {
+  color: #9aa3c2;
+  font-size: 0.8rem;
+  margin: 0;
+}
+@keyframes intro-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
 /* 수업 모드 */
 .waiting-note {
   text-align: center;

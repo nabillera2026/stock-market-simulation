@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import IntroScreen from './screens/IntroScreen.jsx';
 
 // 주소 끝(#)으로 화면을 나눈다.
 //   /            학생 입장
@@ -18,9 +19,26 @@ function useHash() {
   return hash;
 }
 
+// 표지 화면은 브라우저 창을 열 때마다 한 번 (교사 화면에는 보여 주지 않음)
+const INTRO_KEY = 'sms-intro-seen';
+
 export default function App() {
   const hash = useHash();
-  const Screen = hash.startsWith('#/teacher') ? TeacherApp : hash.startsWith('#/solo') ? SoloApp : StudentApp;
+  const [introSeen, setIntroSeen] = useState(() => sessionStorage.getItem(INTRO_KEY) === '1');
+  const isTeacher = hash.startsWith('#/teacher');
+  const Screen = isTeacher ? TeacherApp : hash.startsWith('#/solo') ? SoloApp : StudentApp;
+
+  if (!isTeacher && !introSeen) {
+    return (
+      <IntroScreen
+        onDone={() => {
+          sessionStorage.setItem(INTRO_KEY, '1');
+          setIntroSeen(true);
+        }}
+      />
+    );
+  }
+
   return (
     <Suspense fallback={<div className="app"><p className="center muted">불러오는 중…</p></div>}>
       <Screen />
