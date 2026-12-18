@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 
 // 링크 미리보기(오픈 그래프): 카카오톡·밴드·페이스북 등에 주소를 올리면 그림과 제목이 뜬다.
 // 미리보기 그림 주소는 'https://...'로 시작하는 전체 주소여야 해서,
@@ -41,6 +42,14 @@ function openGraph(siteUrl) {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
+  // npm run build:html → 그림·소리·코드를 모두 담은 HTML 파일 하나 (혼자 해보기 전용, 서버 없이 작동)
+  if (mode === 'single') {
+    return {
+      plugins: [react(), openGraph(env.VITE_SITE_URL), viteSingleFile()],
+      publicDir: false,
+      build: { outDir: 'dist-html', assetsInlineLimit: Infinity, chunkSizeWarningLimit: 20000 },
+    };
+  }
   return {
     plugins: [react(), openGraph(env.VITE_SITE_URL)],
     test: {

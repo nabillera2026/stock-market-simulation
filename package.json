@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
+    "build:html": "vite build --mode single && node scripts/copy-html.mjs",
     "preview": "vite preview --host",
     "test": "vitest run",
     "test:rules": "firebase emulators:exec --only firestore --project demo-stock-sim \"vitest run --config vitest.rules.config.js\"",
@@ -21,6 +22,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "firebase-tools": "^16.0.1",
     "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
   }
 }
