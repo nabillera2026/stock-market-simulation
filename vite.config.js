@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
@@ -40,12 +41,26 @@ function openGraph(siteUrl) {
   };
 }
 
+// HTML 파일 하나로 만들 때: 탭 아이콘(파비콘) 그림도 파일 안에 직접 넣는다.
+function inlineIcons() {
+  return {
+    name: 'inline-icons',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(/href="\.\/(src\/assets\/[\w-]+\.png)"/g, (_, file) =>
+          `href="data:image/png;base64,${readFileSync(file).toString('base64')}"`);
+      },
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   // npm run build:html → 그림·소리·코드를 모두 담은 HTML 파일 하나 (혼자 해보기 전용, 서버 없이 작동)
   if (mode === 'single') {
     return {
-      plugins: [react(), openGraph(env.VITE_SITE_URL), viteSingleFile()],
+      plugins: [react(), inlineIcons(), openGraph(env.VITE_SITE_URL), viteSingleFile()],
       publicDir: false,
       build: { outDir: 'dist-html', assetsInlineLimit: Infinity, chunkSizeWarningLimit: 20000 },
     };
