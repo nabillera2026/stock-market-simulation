@@ -77,6 +77,10 @@ function JoinScreen({ uid, onJoined }) {
           {busy ? '입장하는 중…' : '입장하기'}
         </button>
       </form>
+      <div className="card solo-entry">
+        <p>수업 코드가 없나요?</p>
+        <a className="btn big" href="#/solo">🙋 코드 없이 혼자 해보기</a>
+      </div>
       <p className="disclaimer">과거의 결과는 미래 수익을 보장하지 않습니다. 이 게임은 특정 종목을 추천하지 않습니다.</p>
     </section>
   );
