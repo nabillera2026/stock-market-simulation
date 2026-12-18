@@ -865,6 +865,158 @@ h3 {
   font-size: 0.8rem;
 }
 
+/* 라운드 결과 리액션 */
+.reaction {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+  min-height: 104px;
+  box-shadow: var(--shadow);
+  animation: reaction-in 0.4s ease-out both;
+}
+.reaction-rocket {
+  background: linear-gradient(135deg, #fff1c9, #ffd6d6);
+}
+.reaction-happy {
+  background: var(--up-soft);
+}
+.reaction-calm {
+  background: #eef3f8;
+}
+.reaction-sad {
+  background: var(--down-soft);
+}
+.reaction-shock {
+  background: linear-gradient(135deg, #dfe6fb, #e9e2f7);
+  animation: reaction-in 0.4s ease-out both, shake 0.5s ease-in-out 0.4s 2;
+}
+.reaction-emoji {
+  position: relative;
+  z-index: 1;
+  font-size: 3rem;
+  line-height: 1;
+  flex: none;
+  animation: emoji-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both;
+}
+.reaction-rocket .reaction-emoji {
+  animation: emoji-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both, rocket 1.2s ease-in-out 0.9s 2;
+}
+.reaction-calm .reaction-emoji {
+  animation: emoji-pop 0.7s ease-out 0.15s both, bob 2s ease-in-out 0.9s 2;
+}
+.reaction-text {
+  position: relative;
+  z-index: 1;
+}
+.reaction-text b {
+  font-size: 1.15rem;
+}
+.reaction-rocket .reaction-text b,
+.reaction-happy .reaction-text b {
+  color: var(--up);
+}
+.reaction-sad .reaction-text b,
+.reaction-shock .reaction-text b {
+  color: var(--down);
+}
+.reaction-text p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #444a5c;
+}
+.reaction-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reaction-particles span {
+  position: absolute;
+  top: -30px;
+  opacity: 0;
+  animation: fall 1.6s ease-in both;
+}
+.reaction-happy .reaction-particles span {
+  top: auto;
+  bottom: -30px;
+  animation-name: rise;
+}
+.reaction-calm .reaction-particles span {
+  top: auto;
+  bottom: 4px;
+  animation: drift 2s ease-in-out both;
+}
+.reaction-sad .reaction-particles span {
+  animation-timing-function: linear;
+  animation-duration: 1.2s;
+}
+@keyframes reaction-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes emoji-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes rocket {
+  50% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes fall {
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(150px) rotate(200deg);
+  }
+}
+@keyframes rise {
+  10% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-150px);
+  }
+}
+@keyframes drift {
+  30%,
+  70% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
 /* 수업 모드 */
 .waiting-note {
   text-align: center;

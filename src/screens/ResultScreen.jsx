@@ -2,6 +2,7 @@ import { STOCKS } from '../data/stocks.js';
 import { won, changeInfo, signedPct } from '../format.js';
 import { returnRate } from '../engine/game.js';
 import LineChart from '../components/LineChart.jsx';
+import Reaction, { useCountUp } from '../components/Reaction.jsx';
 
 /** onNext가 없으면(수업 모드) 버튼 대신 waitingText를 보여 준다. */
 export default function ResultScreen({ state, market, onNext = null, waitingText = '', rankText = null }) {
@@ -10,6 +11,8 @@ export default function ResultScreen({ state, market, onNext = null, waitingText
   const change = changeInfo(h.before.total, h.end.total);
   const total = signedPct(returnRate(h.end.total, state.startMoney));
   const isLast = state.roundIndex === market.rounds.length - 1;
+  const roundPct = returnRate(h.end.total, h.before.total);
+  const shown = useCountUp(h.before.total, h.end.total);
 
   return (
     <section className="screen">
@@ -17,9 +20,11 @@ export default function ResultScreen({ state, market, onNext = null, waitingText
         {round.id}라운드 결과 <span className="muted">({round.period})</span>
       </h2>
 
+      <Reaction key={state.roundIndex} pct={roundPct} />
+
       <div className="card total-card">
         <div className="muted small">라운드 말 총자산</div>
-        <div className="big-number">{won(h.end.total)}</div>
+        <div className="big-number">{won(shown)}</div>
         <div>
           이번 라운드 <span className={change.cls}>{change.text}</span> · 누적 <span className={total.cls}>{total.text}</span>
         </div>
