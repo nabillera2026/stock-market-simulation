@@ -46,6 +46,22 @@ export default function TradeScreen({ state, market, onSubmit, onHold, initialOr
 
   return (
     <section className="screen trade">
+      <div className="ticker" aria-label={`이번 라운드 뉴스: ${round.news.join(', ')}`}>
+        <span className="ticker-tag">속보</span>
+        <div className="ticker-window">
+          <div className="ticker-track" aria-hidden="true">
+            {[0, 1].map((k) => (
+              <span key={k}>
+                {round.news.map((n) => (
+                  <span key={n} className="ticker-item">
+                    📢 {n}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
       <h2>
         {round.id}라운드 투자 <span className="muted">({round.period})</span>
       </h2>

@@ -4,6 +4,7 @@ import { STOCK_IDS, START_MONEY } from './data/stocks.js';
 import { createGame, submitOrder, holdPosition, closeRound, nextRound, currentSnapshot } from './engine/game.js';
 import { won } from './format.js';
 import { TermSheet } from './components/Term.jsx';
+import SoundToggle from './components/SoundToggle.jsx';
 import StartScreen from './screens/StartScreen.jsx';
 import NewsScreen from './screens/NewsScreen.jsx';
 import TradeScreen from './screens/TradeScreen.jsx';
@@ -46,11 +47,16 @@ export default function SoloApp() {
   const market = MARKET;
 
   const start = () => {
-    setGame(createGame(STOCK_IDS, START_MONEY));
+    setGame({ ...createGame(STOCK_IDS, START_MONEY), startedAt: Date.now() });
     setTab('news');
   };
   const restart = () => {
-    if (window.confirm('처음부터 다시 할까요? 지금 기록은 지워집니다.')) setGame(null);
+    if (!window.confirm('처음부터 다시 할까요? 지금 기록은 지워집니다.')) return;
+    // 지난 게임의 예측 퀴즈 기록도 지운다
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('sms-pred:solo-'))
+      .forEach((k) => localStorage.removeItem(k));
+    setGame(null);
   };
   const submit = (order) => {
     try {
@@ -79,6 +85,7 @@ export default function SoloApp() {
   }
 
   const round = market.rounds[game.roundIndex];
+  const predictScope = `solo-${game.startedAt ?? 'saved'}`;
   const inRound = game.phase === 'trade' || game.phase === 'submitted';
   const total = currentSnapshot(game, market).total;
 
@@ -90,13 +97,18 @@ export default function SoloApp() {
           <b>{game.phase === 'final' ? '게임 종료' : `${round.id} / ${market.rounds.length} 라운드`}</b>
           {game.phase !== 'final' && <span className="muted small"> {round.period}</span>}
         </div>
-        <div className="top-total">{won(total)}</div>
+        <div className="top-right">
+          <span className="top-total">{won(total)}</span>
+          <SoundToggle />
+        </div>
       </header>
 
       <main>
-        {game.phase === 'final' && <FinalScreen state={game} market={market} onRestart={restart} />}
-        {game.phase === 'result' && <ResultScreen state={game} market={market} onNext={next} />}
-        {inRound && tab === 'news' && <NewsScreen round={round} onGoTrade={() => setTab('trade')} />}
+        {game.phase === 'final' && <FinalScreen state={game} market={market} onRestart={restart} predictScope={predictScope} />}
+        {game.phase === 'result' && <ResultScreen state={game} market={market} onNext={next} predictScope={predictScope} />}
+        {inRound && tab === 'news' && (
+          <NewsScreen key={game.roundIndex} round={round} onGoTrade={() => setTab('trade')} predictScope={game.phase === 'trade' ? predictScope : null} />
+        )}
         {inRound && tab === 'trade' && (
           <TradeScreen
             key={game.roundIndex}

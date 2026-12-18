@@ -7,6 +7,7 @@ import { createGame, submitOrder, closeRound, emptyOrder, currentSnapshot, isEmp
 import { ensureAnonymousUser, joinClass, getMyPlayer, sendOrder, watchDoc, watchMyOrder, validateJoin } from './net/student.js';
 import { won } from './format.js';
 import { TermSheet } from './components/Term.jsx';
+import SoundToggle from './components/SoundToggle.jsx';
 import NewsScreen from './screens/NewsScreen.jsx';
 import TradeScreen from './screens/TradeScreen.jsx';
 import AssetsScreen from './screens/AssetsScreen.jsx';
@@ -249,6 +250,7 @@ export default function StudentApp() {
   // 지금 화면에 쓸 게임 상태: 연습이면 이 폰에서 계산한 것, 본 게임이면 선생님이 저장한 것
   const game = isPractice ? practiceState : serverState;
   const inSync = isPractice || (game && game.roundIndex === cls.roundIndex);
+  const predictScope = `class-${code}`;
   const rankText = !game || isPractice ? null : game.late ? '순위 제외 (늦게 참여)' : game.rank ? `반 ${game.rankCount}명 중 ${game.rank}등` : null;
 
   const header = (
@@ -262,7 +264,10 @@ export default function StudentApp() {
         </b>
         <span className="muted small"> {player.displayName}</span>
       </div>
-      {game && market && inSync && <div className="top-total">{won(currentSnapshot(game, market).total)}</div>}
+      <div className="top-right">
+        {game && market && inSync && <span className="top-total">{won(currentSnapshot(game, market).total)}</span>}
+        <SoundToggle />
+      </div>
     </header>
   );
 
@@ -278,7 +283,7 @@ export default function StudentApp() {
     const round = market.rounds[game.roundIndex];
     const submitted = myOrder && !editing;
     let content;
-    if (tab === 'news') content = <NewsScreen round={round} onGoTrade={() => setTab('trade')} />;
+    if (tab === 'news') content = <NewsScreen key={roundKey} round={round} onGoTrade={() => setTab('trade')} predictScope={predictScope} />;
     else if (tab === 'assets') content = <AssetsScreen state={game} market={market} rankText={rankText && (game.late ? rankText : `${rankText} (지난 라운드 기준)`)} />;
     else if (myOrder === undefined) content = <Waiting title="불러오는 중…" />;
     else if (submitted) {
@@ -311,7 +316,7 @@ export default function StudentApp() {
 
   if (cls.phase === 'practice-result') {
     return wrap(
-      <ResultScreen state={practiceState} market={PRACTICE_MARKET} waitingText="선생님이 본 게임을 시작하면 1,000만 원으로 새로 시작합니다." />,
+      <ResultScreen state={practiceState} market={PRACTICE_MARKET} predictScope={predictScope} waitingText="선생님이 본 게임을 시작하면 1,000만 원으로 새로 시작합니다." />,
       header
     );
   }
@@ -326,6 +331,7 @@ export default function StudentApp() {
         state={game}
         market={market}
         rankText={rankText}
+        predictScope={predictScope}
         waitingText={last ? '곧 최종 결과가 공개됩니다.' : '선생님이 다음 라운드를 시작할 때까지 기다려 주세요.'}
       />,
       header
@@ -334,7 +340,7 @@ export default function StudentApp() {
 
   if (cls.phase === 'final') {
     if (!game || game.phase !== 'final' || !market) return wrap(<Waiting title="게임이 끝났어요" text="수고했어요!" />, header);
-    return wrap(<FinalScreen state={game} market={market} rankText={rankText} />, header);
+    return wrap(<FinalScreen state={game} market={market} rankText={rankText} predictScope={predictScope} />, header);
   }
 
   return wrap(<Waiting title="불러오는 중…" />, header);

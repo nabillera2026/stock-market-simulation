@@ -1,5 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { STOCKS, STOCK_IDS } from '../data/stocks.js';
+import { ACHIEVEMENTS, earnedAchievements } from '../engine/achievements.js';
+import { makePredictionHit } from '../fun/predict.js';
+import { play } from '../fun/sound.js';
+import { useCountUp } from '../components/Reaction.jsx';
 import { won, signedPct, changeInfo } from '../format.js';
 import { computeScore, simulateFirstInvestment, BADGES } from '../engine/score.js';
 import Donut from '../components/Donut.jsx';
@@ -25,9 +29,37 @@ function ScoreRow({ label, score, max, desc }) {
   );
 }
 
-export default function FinalScreen({ state, market, onRestart = null, rankText = null }) {
+const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+export default function FinalScreen({ state, market, onRestart = null, rankText = null, predictScope = null }) {
   const [revealed, setRevealed] = useState(false);
   const last = state.history[state.history.length - 1].end;
+
+  // 두구두구: 이 게임에서 처음 볼 때만 1.8초 동안 긴장감을 준다
+  const drumKey = `sms-drum:${predictScope ?? 'x'}:${state.history.length}:${last.total}`;
+  const [stage, setStage] = useState(() => (reduceMotion() || sessionStorage.getItem(drumKey) ? 'done' : 'drum'));
+  useEffect(() => {
+    if (stage !== 'drum') return undefined;
+    play('drum');
+    const t = setTimeout(() => {
+      sessionStorage.setItem(drumKey, '1');
+      setStage('done');
+      play('fanfare');
+    }, 1800);
+    return () => clearTimeout(t);
+  }, [stage, drumKey]);
+  const shownTotal = useCountUp(state.startMoney, last.total, stage === 'done' ? 1400 : 1e9);
+
+  const earned = useMemo(
+    () => earnedAchievements(state.history, market, STOCK_IDS, state.startMoney, makePredictionHit(predictScope, market, STOCK_IDS)),
+    [state, market, predictScope]
+  );
+  const earnedCount = Object.keys(earned).length;
+
+  const flipAll = () => {
+    setRevealed(true);
+    STOCKS.forEach((_, i) => setTimeout(() => play('flip'), i * 120));
+  };
   const score = useMemo(() => computeScore(state.history, state.startMoney), [state]);
   const first = useMemo(
     () => simulateFirstInvestment(state.history, market, STOCK_IDS, state.startMoney),
@@ -39,12 +71,24 @@ export default function FinalScreen({ state, market, onRestart = null, rankText 
   const lastIdx = market.rounds[market.rounds.length - 1].evalIdx;
   const diff = last.total - first.finalTotal;
 
+  if (stage === 'drum') {
+    return (
+      <section className="screen">
+        <button type="button" className="drumroll" onClick={() => setStage('done')} aria-label="최종 결과 바로 보기">
+          <div className="drum-emoji">🥁</div>
+          <div className="drum-text">두구두구두구…</div>
+          <div className="muted small">6라운드의 결과는?</div>
+        </button>
+      </section>
+    );
+  }
+
   return (
     <section className="screen">
       <h2>최종 결과</h2>
-      <div className="card total-card">
+      <div className="card total-card final-reveal">
         <div className="muted small">최종 자산 (시작 {won(state.startMoney)})</div>
-        <div className="big-number">{won(last.total)}</div>
+        <div className="big-number">{won(shownTotal)}</div>
         <div className={`rate-pill ${rate.cls}`}>
           <Term name="수익률" /> {rate.text}
         </div>
@@ -113,6 +157,27 @@ export default function FinalScreen({ state, market, onRestart = null, rankText 
       </div>
 
       <div className="card">
+        <h3>
+          업적 모음 <span className="muted small">{ACHIEVEMENTS.length}개 중 {earnedCount}개</span>
+        </h3>
+        <div className="bar">
+          <div className="bar-fill achieve-fill" style={{ width: `${(earnedCount / ACHIEVEMENTS.length) * 100}%` }} />
+        </div>
+        <ul className="achieve-grid">
+          {ACHIEVEMENTS.map((a) => {
+            const got = a.id in earned;
+            return (
+              <li key={a.id} className={got ? 'got' : 'locked'}>
+                <span className="achieve-icon">{got ? a.icon : '🔒'}</span>
+                <b>{a.name}</b>
+                <small>{got ? `${earned[a.id] + 1}라운드 달성` : a.rule}</small>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="card">
         <h3>{first.boughtStock ? '첫 투자를 끝까지 유지했다면?' : '처음부터 예금만 했다면?'}</h3>
         <p className="small muted">
           {first.boughtStock
@@ -168,7 +233,7 @@ export default function FinalScreen({ state, market, onRestart = null, rankText 
           })}
         </div>
         {!revealed ? (
-          <button className="btn primary big" onClick={() => setRevealed(true)}>
+          <button className="btn primary big" onClick={flipAll}>
             어떤 기업이었을까? 카드 뒤집기
           </button>
         ) : (
