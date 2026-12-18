@@ -3,6 +3,7 @@ import { MARKET } from './data/market.js';
 import { STOCK_IDS, START_MONEY } from './data/stocks.js';
 import { createGame, submitOrder, holdPosition, closeRound, nextRound, currentSnapshot } from './engine/game.js';
 import { won } from './format.js';
+import { TermSheet } from './components/Term.jsx';
 import StartScreen from './screens/StartScreen.jsx';
 import NewsScreen from './screens/NewsScreen.jsx';
 import TradeScreen from './screens/TradeScreen.jsx';
@@ -72,6 +73,7 @@ export default function SoloApp() {
       <div className="app">
         {fakeBanner}
         <StartScreen onStart={start} />
+        <TermSheet />
       </div>
     );
   }
@@ -125,6 +127,7 @@ export default function SoloApp() {
           ))}
         </nav>
       )}
+      <TermSheet />
     </div>
   );
 }

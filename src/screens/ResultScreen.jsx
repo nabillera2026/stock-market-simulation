@@ -23,7 +23,7 @@ export default function ResultScreen({ state, market, onNext = null, waitingText
         <div>
           이번 라운드 <span className={change.cls}>{change.text}</span> · 누적 <span className={total.cls}>{total.text}</span>
         </div>
-        {rankText && <div className="rank-line">{rankText}</div>}
+        {rankText && <div className="rank-line">🏅 {rankText}</div>}
       </div>
 
       <div className="card">
