@@ -1,0 +1,389 @@
+/* 1단계 기본 스타일. 본격적인 디자인은 5단계에서 다듬는다. */
+:root {
+  --navy: #1f2a5a;
+  --bg: #f4f5f8;
+  --card: #ffffff;
+  --text: #1c1f2a;
+  --muted: #6b7182;
+  --line: #c9ccd6;
+  --up: #d93030;
+  --down: #2a62d9;
+  --yellow: #f5c518;
+  --radius: 14px;
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 150px;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: 1.6rem;
+  margin: 24px 0 4px;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 8px 0;
+}
+h3 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.screen {
+  padding: 12px 16px;
+}
+.center {
+  text-align: center;
+}
+.muted {
+  color: var(--muted);
+  font-weight: normal;
+}
+.small {
+  font-size: 0.85rem;
+}
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+.flat {
+  color: var(--muted);
+}
+
+.fake-banner {
+  background: #fff3c4;
+  color: #6b5200;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 4px;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 16px;
+}
+.top-bar .muted {
+  color: #c5cbe6;
+}
+.top-total {
+  font-weight: bold;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 12px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.card ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.total-card .big-number {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 2px 0;
+}
+.lead {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.notice {
+  text-align: center;
+  padding: 40px 0;
+}
+.big-text {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.warn {
+  background: #fff6db;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 0 0 8px;
+}
+.disclaimer {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 16px 0;
+}
+
+/* 버튼: 한 손으로 누르기 쉽게 크게 */
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.btn.ghost {
+  background: #fff;
+}
+.btn.big {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin: 12px 0;
+}
+.btn.small {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  min-width: 40px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+.btn-row .btn.big {
+  margin: 8px 0 0;
+}
+
+/* 뉴스 */
+.news-card {
+  background: #fff;
+  border-left: 5px solid var(--up);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 12px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.news-card p {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+.news-tag {
+  background: var(--up);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 종목 */
+.stock-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.stock-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 10px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.stock-head {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text);
+}
+.stock-name {
+  font-weight: bold;
+}
+.qty-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.qty-row input {
+  width: 90px;
+  padding: 9px;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: right;
+}
+.order-line {
+  margin-top: 6px;
+  font-weight: bold;
+}
+.deposit-list {
+  list-style: none;
+  padding: 0 !important;
+}
+.deposit-list li {
+  margin: 6px 0;
+}
+
+.order-bar {
+  position: sticky;
+  bottom: 64px;
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+}
+.order-summary {
+  display: flex;
+  justify-content: space-between;
+}
+.errors {
+  color: var(--up);
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+/* 자산 비중 */
+.weight-list,
+.result-list {
+  list-style: none;
+  padding: 0 !important;
+}
+.weight-list li,
+.result-list li {
+  margin: 8px 0;
+}
+.weight-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+.bar {
+  height: 10px;
+  background: #e8eaf0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--navy);
+}
+.bar-fill.deposit {
+  background: #8a94b8;
+}
+.badge-mini {
+  background: var(--yellow);
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* 차트 */
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 6px;
+}
+.chart-label {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.chart-draw {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: draw 1.5s ease-out forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.history-table th,
+.history-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid #eceef3;
+  text-align: left;
+}
+
+/* 하단 고정 영역 */
+.close-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid #e2e4ea;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav button {
+  flex: 1;
+  height: 64px;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.bottom-nav button.active {
+  color: var(--navy);
+  font-weight: bold;
+}
+.nav-icon {
+  font-size: 1.3rem;
+}
