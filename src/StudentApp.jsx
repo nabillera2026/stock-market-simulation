@@ -7,7 +7,6 @@ import { createGame, submitOrder, closeRound, emptyOrder, currentSnapshot, isEmp
 import { ensureAnonymousUser, joinClass, getMyPlayer, sendOrder, watchDoc, watchMyOrder, validateJoin } from './net/student.js';
 import { won } from './format.js';
 import { TermSheet } from './components/Term.jsx';
-import SoundToggle from './components/SoundToggle.jsx';
 import NewsScreen from './screens/NewsScreen.jsx';
 import TradeScreen from './screens/TradeScreen.jsx';
 import AssetsScreen from './screens/AssetsScreen.jsx';
@@ -264,10 +263,7 @@ export default function StudentApp() {
         </b>
         <span className="muted small"> {player.displayName}</span>
       </div>
-      <div className="top-right">
-        {game && market && inSync && <span className="top-total">{won(currentSnapshot(game, market).total)}</span>}
-        <SoundToggle />
-      </div>
+      {game && market && inSync && <div className="top-total">{won(currentSnapshot(game, market).total)}</div>}
     </header>
   );
 

@@ -4,7 +4,6 @@ import { STOCK_IDS, START_MONEY } from './data/stocks.js';
 import { createGame, submitOrder, holdPosition, closeRound, nextRound, currentSnapshot } from './engine/game.js';
 import { won } from './format.js';
 import { TermSheet } from './components/Term.jsx';
-import SoundToggle from './components/SoundToggle.jsx';
 import StartScreen from './screens/StartScreen.jsx';
 import NewsScreen from './screens/NewsScreen.jsx';
 import TradeScreen from './screens/TradeScreen.jsx';
@@ -97,10 +96,7 @@ export default function SoloApp() {
           <b>{game.phase === 'final' ? '게임 종료' : `${round.id} / ${market.rounds.length} 라운드`}</b>
           {game.phase !== 'final' && <span className="muted small"> {round.period}</span>}
         </div>
-        <div className="top-right">
-          <span className="top-total">{won(total)}</span>
-          <SoundToggle />
-        </div>
+        <div className="top-total">{won(total)}</div>
       </header>
 
       <main>
