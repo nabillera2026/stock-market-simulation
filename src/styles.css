@@ -1017,6 +1017,41 @@ h3 {
   }
 }
 
+.reaction-shield {
+  background: linear-gradient(135deg, #e3f4e8, #eef3f8);
+}
+.reaction-defend {
+  background: linear-gradient(135deg, #fff4dc, #eef3f8);
+}
+.reaction-shield .reaction-text b {
+  color: #1d7a3e;
+}
+.reaction-defend .reaction-text b {
+  color: #a86400;
+}
+.reaction-shield .reaction-emoji,
+.reaction-defend .reaction-emoji {
+  animation: emoji-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.15s both, bob 1s ease-in-out 0.9s 2;
+}
+.streak {
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -4px 0 12px;
+  font-size: 0.88rem;
+  animation: reaction-in 0.4s ease-out 0.6s both;
+}
+.streak b {
+  font-size: 1rem;
+}
+.streak-win {
+  background: #fff0e0;
+  border: 1px solid #ffc98f;
+}
+.streak-lose {
+  background: #eef0f6;
+  border: 1px solid #c9cfe0;
+}
+
 /* 수업 모드 */
 .waiting-note {
   text-align: center;
